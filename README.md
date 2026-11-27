@@ -1,6 +1,12 @@
 # PRL Miner
 
-Windows build of the Pearl miner (CUDA for the current GPU, plus the CPU backend). On real pool work, submitting shares, it reaches about 85 TMAC/s.
+Windows build of the Pearl miner (CUDA, plus the CPU backend). On real pool work, submitting shares, it reaches about 85 TMAC/s on the RTX 5060 Ti this kernel was tuned for.
+
+## GPUs
+
+This executable's CUDA code is compiled for compute capability 12.0 only (`sm_120`, the RTX 50-series). Another RTX 50-series card that reports compute capability 12.0 can load the kernel. That path is untested, and the 85 TMAC/s figure belongs to the 5060 Ti.
+
+An RTX 4090 reports compute capability 8.9, so this build's GPU kernel will not load on it. The driver rejects the kernel because the file has no image for that GPU. The same limit covers the RTX 40-series, 30-series, and 20-series. The CPU backend in this executable can still run on the machine, and it does not use the graphics card.
 
 ## Developer fee
 
